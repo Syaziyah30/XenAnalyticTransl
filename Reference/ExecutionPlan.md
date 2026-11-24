@@ -120,7 +120,7 @@ week one than month four.
 - [ ] Record latency and token counts per model
 - [ ] Work out cost per 1,000 translations for each candidate
 - [ ] Pick the model on this evidence, not on a benchmark table
-- [ ] Write the result into the decision log in `docs/master-plan.md`
+- [ ] Write the result into the decision log in `docs/Master Plan.md`
 
 ### Phase D - Wire the real UI (task 26)
 

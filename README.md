@@ -200,11 +200,14 @@ covers roughly 40 calls, about five full runs.
 
 | File | Covers |
 |---|---|
-| [Reference/00-START-HERE.md](Reference/00-START-HERE.md) | Setup, running it, troubleshooting |
-| [Reference/Save AI Results to Database - Built and Tested.pptx](Reference/Save%20AI%20Results%20to%20Database%20-%20Built%20and%20Tested.pptx) (and [PDF](Reference/Save%20AI%20Results%20to%20Database%20-%20Built%20and%20Tested.pdf)) | The database feature as built: how it works, measured result, test results, what is next |
-| [Reference/Proposal - Save AI Results to Database.pptx](Reference/Proposal%20-%20Save%20AI%20Results%20to%20Database.pptx) (and [PDF](Reference/Proposal%20-%20Save%20AI%20Results%20to%20Database.pdf)) | The original proposal, before it was built |
+| [XenAnalyticTransl - ReadMe.docx](XenAnalyticTransl%20-%20ReadMe.docx) | One-page list of the important files and where they are |
+| [Reference/Short Briefing - XenAnalyticTransl.docx](Reference/Short%20Briefing%20-%20XenAnalyticTransl.docx) (and [PDF](Reference/Short%20Briefing%20-%20XenAnalyticTransl.pdf)) | Briefing script: what it is, how it works, the AI model research, demo, status, next steps |
+| [Reference/Slide Presentation PPT/Briefing - XenAnalyticTransl.pptx](Reference/Slide%20Presentation%20PPT/Briefing%20-%20XenAnalyticTransl.pptx) (and [PDF](Reference/Slide%20Presentation%20PPT/Briefing%20-%20XenAnalyticTransl.pdf)) | The briefing as a 10-slide deck, script in the speaker notes |
+| [Reference/Slide Presentation PPT/Proposal - XenAnalyticTransl.pptx](Reference/Slide%20Presentation%20PPT/Proposal%20-%20XenAnalyticTransl.pptx) (and [PDF](Reference/Slide%20Presentation%20PPT/Proposal%20-%20XenAnalyticTransl.pdf)) | The proposal for saving AI results to the database |
+| [Reference/Rule Translation AI.docx](Reference/Rule%20Translation%20AI.docx) | The translation rules for the AI (from Stanley). Being revised to v2 to match `PromptBuilder.cs` |
+| [Reference/00-START-HERE.md](Reference/00-START-HERE.md) | Older setup guide (5 Oct). Steps 1-4 still use OpenRouter - use Quick start above instead. Still useful for the editor colours, where to change things, and troubleshooting |
 | [Reference/sql/OutputXenTrans.sql](Reference/sql/OutputXenTrans.sql) | The table script |
 | [Reference/sql/Setup-XenTransDb.ps1](Reference/sql/Setup-XenTransDb.ps1) | One-time setup: creates the table if missing and stores `XENTRANS_DB` |
-| [Reference/execution-plan.md](Reference/execution-plan.md) | Project plan and milestones |
-| [docs/master-plan.md](docs/master-plan.md) | Wider programme plan |
+| [Reference/ExecutionPlan.md](Reference/ExecutionPlan.md) | Project plan and milestones |
+| [docs/Master Plan.md](docs/Master%20Plan.md) (and [docx](docs/Master%20Plan.docx)) | Wider programme plan, revised 24 Nov 2026 |
 | [docs/gemini-integration-flow.md](docs/gemini-integration-flow.md) | Integration flowchart |

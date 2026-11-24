@@ -1,7 +1,9 @@
 # Start here
 
 Everything you need to run your first AI translation, in order.
-Read this file first; `execution-plan.md` covers the whole project after that.
+Read this file first; `ExecutionPlan.md` covers the whole project after that.
+
+> **Note (24 Nov 2026):** Steps 1-4 below still describe OpenRouter, whose credit ran out on 8 Oct. The app now uses Groq - follow **Quick start** in `README.md` for setup. The later sections (editor colours, where to change things, things that will bite you) are still accurate.
 
 Last updated 5 October 2026.
 
