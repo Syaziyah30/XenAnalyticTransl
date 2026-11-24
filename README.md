@@ -1,20 +1,20 @@
 # XenAnalyticTransl
 
-Turning plain-English control scenarios into **pseudocode**, **logic expressions** or
+This project is about turning plain-English control scenarios into **pseudocode**, **logic expressions** or
 **Siemens SCL**, using a large language model.
 
-An engineer writes a scenario the way they would explain it to a colleague -
+An engineer writes a scenario -
 *"When auto run ready or manual run ready and no faults, then will command run"* - and
-defines the properties it uses. The translator sends that to a model and returns the
+defines the properties it uses. <br>
+The translator sends that to a model and returns the
 logic, an explanation, and a list of anything it could not resolve.
 
 This is the AI layer for **PLC Logic Builder**, an existing Windows desktop application.
 
 ## Status
 
-**R&D, not production.** The pipeline runs end to end. Nothing generated here goes near
-equipment without an engineer reading it first, and nothing has been compiled in TIA
-Portal yet.
+**R&D, not production.** The pipeline runs end to end. <br> 
+Nothing generated here goes near equipment without an engineer reading it first, and nothing has been compiled in TIA Portal yet.
 
 ## Three outputs
 
@@ -68,24 +68,15 @@ tokens on Groq's free tier; loading the same results from DB took **0.4 seconds 
 tokens**.
 
 The table holds **one row per scenario and output type** - equipment, scenario name and
-output (Pseudocode / Logic Expression / SCL). A new translation deletes the old row and
-inserts the new one in a single transaction, so there is no history and no duplicates.
-Running Motor never touches Valve's rows, and a pseudocode run never touches SCL rows.
-Failed calls are never saved, so a failure keeps the previous answer.
+output (Pseudocode / Logic Expression / SCL). <br>
+A new translation deletes the old row and inserts the new one in a single transaction, so, no history and no duplicates. <br>
+Running Motor never touches Valve's rows. A pseudocode run never touches SCL rows.
+Failed calls are never saved. So a failure keeps the previous answer.
 
-**Load from DB** matches by scenario name, so it still shows a result after the scenario
+**Load from DB** matches by scenario name. Still shows a result after the scenario
 was edited - but the result header then reads **OUT OF DATE, scenario changed since
-saved**. That is decided by a SHA-256 **fingerprint** of everything that decides the
-answer: the scenario text, the scenarios it refers to, the property list, the model, the
-output type and the translation rules. Scenarios with nothing saved are listed as "not in
-DB" in the status bar.
+saved**. 
 
-A request carries only the scenarios it actually mentions - the ones the editor colours
-orange - rather than all of them, so requests are smaller.
-
-**Setup, once - the easy way.** Run this yourself; it asks for the database password
-(typed hidden, never shown or written to a file), tests the connection, creates the table
-if missing, and stores `XENTRANS_DB`:
 
 ```
 powershell -ExecutionPolicy Bypass -File "Reference\sql\Setup-XenTransDb.ps1"

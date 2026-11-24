@@ -1,0 +1,11 @@
+﻿,StatementName,StatementContent
+1,Operation,"When auto run ready or manual run ready and no faults, then will command run.         "
+,Operation,"When auto run ready or manual run ready and no faults, then will command run.         "
+2,System Handle,"When operation mode in Auto, the Manual Start/Stop position will according with Operation Signal Run/Stop.  During PLC Initialize or MCC Trip On, the Manual Operation position will be in Stop.  During PLC Initialize, Run Fail Timer's delay time Set to 10 seconds.  Operation Signal Run time will be recorded by runtime recorder.   "
+3,Operation,"When Manual Run Fulfilled or Auto Run Fulfilled, without trip Alarm, then PLC command Run.   During motor Run, the running time will be recorded by timer recorder"
+4,System Handle,"When in Auto Mode, Manual Operation position will change and retain according with Input Run Signal    During PLC Initializing or MCC Trip On, the Manual Operation position will be in Stop.    During PLC Initializing, Run Fail Alarm Timer Setpoint assigned value 10 seconds.    During PLC Initializing, Trip Alarm Timer Setpoint assigned value 3 seconds.    Trip Alarm Timer will start counting when have Trip Feedback On. If the Trip Alarm Timer elapsed, Trip Alarm will turn on. Trip Alarm will off and Trip Alarm Timer will be reset when Trip Feedback is off.    When Trip Alarm On, Trup Buzzer will turn on and retain. Trip Buzzer only can be reset by"
+7,Run Failed,"When Operation signal Run not received after run fail timer elapsed, turn on Run Fail alarm, turn on Run Fail Buzzer once. When HMI Acknowledge, turn off Run Fail Buzzer   "
+11,Auto run ready,When operation mode in Auto and Sequence Auto is fulfilled.             
+12,Manual run ready,When operation mode in Manual and manual started             
+13,Faults,When trip alarm is on or run fail alarm is on              
+17,Trip,"When Trip Signal is On, turn on Trip Alarm, turn on Trip Buzzer once.  When HMI Acknowledge, turn off Trip Buzzer."
