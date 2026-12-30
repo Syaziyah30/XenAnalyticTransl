@@ -539,7 +539,7 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// Request AI Translator: sends EVERY scenario of the selected equipment to the AI, one
-    /// after another, and replaces what DB holds for each with the new result. Each result
+    /// after another, and saves each new result in DB, keeping the earlier ones. Each result
     /// stays on its scenario, so clicking one afterwards shows its own code.
     /// </summary>
     private void Translate_Click(object sender, RoutedEventArgs e) => _ = RunBatchAsync(fromDb: false);
@@ -658,7 +658,7 @@ public partial class MainWindow : Window
                         _sessionUsd += outcome.EstimateCostUsd(settings.InputUsdPerM, settings.OutputUsdPerM);
                     }
 
-                    // ---- save: replaces this scenario's row in DB ----------------------
+                    // ---- save: adds a row in DB, earlier results are kept --------------
                     // Failures are never saved, so a failed call keeps the old answer.
                     if (outcome.Ok && store is not null && key is not null)
                     {

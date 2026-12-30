@@ -25,7 +25,7 @@ the project.
 | Target output | Pseudocode (default), Logic Expression, SCL — Siemens Structured Text |
 | Trigger | "Request AI Translator" button |
 | Input | Scenario text + terms + properties + PLC variable associations |
-| Output | Generated logic + explanation, then Copy or Save to Project. Results are also saved to `XenCreator.dbo.OutputXenTrans` (one row per scenario and output) |
+| Output | Generated logic + explanation, then Copy or Save to Project. Results are also saved to `XenCreator.dbo.OutputXenTrans` (every run is kept) |
 | Repository | `D:\XenAnalyticTransl` → Azure DevOps (authoritative) + GitHub (mirror) |
 | Stack | C# / .NET, Visual Studio, SQL Server (XenCreator on neptune) |
 | AI provider (R&D) | Groq free tier — Qwen3.8 27B, GPT-OSS 120B, GPT-OSS 20B. Any OpenAI-compatible provider can be swapped in |
@@ -153,8 +153,8 @@ result header and as a warning count in the status bar:
 ## 5. Execution
 
 **Added in R&D (not in the original plan):** results are saved to the database
-`XenCreator.dbo.OutputXenTrans`, one row per scenario and output. **Load from DB**
-shows them in 0.4 s with no AI call, against 2–3 minutes and about 33,000 tokens
+`XenCreator.dbo.OutputXenTrans`, and every run is kept. **Load from DB**
+shows the newest in 0.4 s with no AI call, against 2–3 minutes and about 33,000 tokens
 for a fresh run.
 
 ### Phase A — Prove it works (tasks 21, 23, 24)
@@ -280,6 +280,7 @@ Record choices here as they are made, with the date and the reason.
 | 2026-10-12 | Project paused | Focus moved to XenOptimization |
 | 2026-10-19 | Pseudocode is the default output; Logic Expression added; SCL kept | Review logic before PLC code; pseudocode is not blocked by missing tag names |
 | 2026-10-22 | Save results to `XenCreator.dbo.OutputXenTrans`, one row per scenario and output, no history | Free tier allows about 40 AI calls a day; loading saved results costs no tokens |
+| 2026-12-29 | Keep every saved run instead of replacing the old row | Earlier results are needed to compare models |
 | *pending* | Data may / may not leave network | |
 | *pending* | Provider | Groq used for R&D only |
 | *pending* | Human review mandatory? | Working rule: yes |

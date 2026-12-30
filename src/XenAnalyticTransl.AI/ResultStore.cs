@@ -9,8 +9,8 @@ namespace XenAnalyticTransl.AI;
 /// <summary>
 /// Saves AI translations in SQL Server and loads them back without calling the AI. On a
 /// free tier the daily token allowance is the limit on how much can be tested; loading
-/// saved results stretches it. One row per scenario and output type: a new translation
-/// replaces the old one.
+/// saved results stretches it. Every translation adds a row, so earlier
+/// results are kept as history; loading shows the newest.
 ///
 /// Table: dbo.OutputXenTrans in the XenCreator database (Reference/sql/OutputXenTrans.sql).
 ///
@@ -97,7 +97,7 @@ public sealed class ResultStore
     // ------------------------------------------------------------------ load
 
     /// <summary>
-    /// The saved result for this scenario - same equipment, name and output type - or null
+    /// The newest saved result for this scenario - same equipment, name and output type - or null
     /// if there is none. Matched by name, not fingerprint, so a result is shown even after
     /// the scenario changed; <paramref name="currentKey"/> marks it OutOfDate when it did.
     /// SCL results are re-checked against the current tag table, so the ✓ / ! marker stays honest.
@@ -152,10 +152,9 @@ public sealed class ResultStore
     // ------------------------------------------------------------------ save
 
     /// <summary>
-    /// Saves a fresh, successful result, REPLACING whatever was saved for this scenario -
-    /// same equipment, name and output type. One row per scenario, always the latest; no
-    /// history. Delete and insert run in one transaction, so a failed save leaves the old
-    /// row in place. Failures and loaded results are never saved.
+    /// Saves a fresh, successful result as a NEW row. Earlier results for the scenario are
+    /// never changed or deleted, so runs and models can be compared later. Failures and
+    /// loaded results are never saved.
     /// </summary>
     public async Task SaveAsync(string key, ContextPack pack, string scenarioName,
                                 TranslationOutcome outcome, CancellationToken ct = default)
@@ -165,15 +164,6 @@ public sealed class ResultStore
 
         await using var cn = new SqlConnection(_connectionString);
         await cn.OpenAsync(ct).ConfigureAwait(false);
-        await using var tx = (SqlTransaction)await cn.BeginTransactionAsync(ct).ConfigureAwait(false);
-
-        await using (var del = new SqlCommand(
-            $"DELETE FROM {Table} WHERE Equipment = @equipment AND ScenarioName = @name AND OutputTarget = @target",
-            cn, tx))
-        {
-            AddScenarioParams(del, pack, scenarioName);
-            await del.ExecuteNonQueryAsync(ct).ConfigureAwait(false);
-        }
 
         await using var cmd = new SqlCommand(
             $"""
@@ -183,7 +173,7 @@ public sealed class ResultStore
             VALUES
                 (@key, @equipment, @name, @text, @target, @provider, @model,
                  @code, @explanation, @vars, @warnings, @pt, @ct, @ms)
-            """, cn, tx);
+            """, cn);
 
         AddScenarioParams(cmd, pack, scenarioName);
         var p = cmd.Parameters;
@@ -200,12 +190,11 @@ public sealed class ResultStore
         p.Add("@ms", SqlDbType.Int).Value = (int)Math.Min(int.MaxValue, outcome.ElapsedMs);
 
         await cmd.ExecuteNonQueryAsync(ct).ConfigureAwait(false);
-        await tx.CommitAsync(ct).ConfigureAwait(false);
     }
 
     // ------------------------------------------------------------------ helpers
 
-    /// <summary>The three columns that identify a scenario's row.</summary>
+    /// <summary>The three columns that identify a scenario's rows.</summary>
     private static void AddScenarioParams(SqlCommand cmd, ContextPack pack, string scenarioName)
     {
         var p = cmd.Parameters;

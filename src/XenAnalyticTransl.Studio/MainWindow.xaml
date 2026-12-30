@@ -100,7 +100,7 @@
                     <Button x:Name="TranslateBtn" Content="Request AI Translator" Width="155" Margin="0"
                             Background="{StaticResource Blue}" Foreground="White" FontWeight="SemiBold"
                             BorderBrush="{StaticResource Blue}" Click="Translate_Click"
-                            ToolTip="Send every scenario to the AI and replace what is saved in DB with the new results"/>
+                            ToolTip="Send every scenario to the AI and save the new results in DB. Earlier results are kept."/>
                     <Button x:Name="LoadDbBtn" Content="Load from DB" Width="155" Margin="6,0,0,0"
                             Background="White" Foreground="{StaticResource Blue}" FontWeight="SemiBold"
                             BorderBrush="{StaticResource Blue}" Click="LoadFromDb_Click"

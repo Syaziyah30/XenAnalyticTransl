@@ -60,18 +60,26 @@ Results are saved to `XenCreator.dbo.OutputXenTrans`. Two buttons, for R&D:
 
 | Button | What it does | AI calls |
 |---|---|---|
-| **Request AI Translator** | Sends every scenario to the AI and **replaces** each scenario's saved row with the new result | 7 |
-| **Load from DB** | Shows the saved results. No AI call | 0 |
+| **Request AI Translator** | Sends every scenario to the AI and **saves** each result as a new row | 7 |
+| **Load from DB** | Shows the newest saved results. No AI call | 0 |
 
 **Measured on the Motor scenarios:** a fresh run takes two to three minutes and about 33,000
 tokens on Groq's free tier; loading the same results from DB took **0.4 seconds and 0
 tokens**.
 
-The table holds **one row per scenario and output type** - equipment, scenario name and
-output (Pseudocode / Logic Expression / SCL). <br>
-A new translation deletes the old row and inserts the new one in a single transaction, so, no history and no duplicates. <br>
-Running Motor never touches Valve's rows. A pseudocode run never touches SCL rows.
-Failed calls are never saved. So a failure keeps the previous answer.
+**Every successful translation adds a row**, so earlier results are kept as history. <br>
+Load from DB shows the newest row for each scenario and output type (Pseudocode / Logic
+Expression / SCL). Failed calls are never saved.
+
+The app does not show older results yet. To see them, run this in SSMS:
+
+```sql
+SELECT Equipment, ScenarioName, OutputTarget, Model, CreatedAt, ElapsedMs, Code
+FROM XenCreator.dbo.OutputXenTrans
+ORDER BY Equipment, ScenarioName, OutputTarget, CreatedAt DESC;
+```
+
+`CreatedAt` is in UTC.
 
 **Load from DB** matches by scenario name. Still shows a result after the scenario
 was edited - but the result header then reads **OUT OF DATE, scenario changed since
@@ -185,8 +193,8 @@ covers roughly 40 calls, about five full runs.
   names and layout drift. Run a scenario more than once before judging a model.
 - **Assumed behaviour is flagged, not hidden.** Where a scenario does not say what happens
   otherwise - an ELSE, a reset - the model states its assumption in the warnings.
-- **No history in DB.** Request AI Translator overwrites the previous answer for every
-  scenario it runs, even if the old one was better. Copy anything worth keeping first.
+- **Older results are only visible in SSMS.** Every run is kept in DB, but Load from DB
+  always shows the newest one, even if an earlier one was better.
 - **The screen starts empty after a restart.** Results are kept while the app is open;
   after reopening it, Load from DB brings them back in under a second.
 - **The explanation and warning text are hidden** with the other result tabs. Serious
